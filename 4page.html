@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4페이지 books 번역가 김주성 포트폴리오</title>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
+    <style>
+      /* --- CSS Reset & Base --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Pretendard Variable",
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          Roboto,
+          sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: rgba(255, 255, 224, 0.95);
+        /* lightgoldenrodyellow with opacity */
+        width: 100%;
+        height: 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 5%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      header .logo {
+        width: 80px;
+      }
+
+      header nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      header .firstul {
+        display: flex;
+        gap: 1.5rem;
+        font-weight: 600;
+      }
+
+      header .secondul {
+        display: flex;
+        gap: 0.5rem;
+        font-size: 13px;
+        color: #666;
+      }
+
+      header li:hover > a {
+        color: tomato;
+      }
+
+      /* --- Visual Section --- */
+      #visual {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      h2 {
+        font-family: "Gungsuh", "궁서", serif;
+        font-size: 2.5rem;
+        letter-spacing: 0.3rem;
+        color: #222;
+      }
+
+      /* --- Contents Section (Grid) --- */
+      .contents {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 20px 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .item {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .item:hover {
+        transform: translateY(-5px);
+      }
+
+      .item img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+        /* 이미지 비율 유지 */
+        margin-bottom: 15px;
+        background-color: #eee;
+        /* 로딩 전 배경 */
+        border-radius: 4px;
+      }
+
+      .item p {
+        font-weight: 500;
+        font-size: 1.1rem;
+        text-align: center;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background-color: #222;
+        color: #fff;
+        padding: 50px 20px;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      footer .footer-logo {
+        width: 70px;
+        filter: brightness(0) invert(1);
+        margin: 0 auto 15px;
+        opacity: 0.7;
+      }
+
+      footer p {
+        font-size: 14px;
+        color: #aaa;
+        margin-top: 5px;
+      }
+
+      /* --- Responsive --- */
+      @media (max-width: 768px) {
+        header {
+          height: 70px;
+          padding: 0 5%;
+        }
+
+        header nav {
+          gap: 1rem;
+        }
+
+        header .firstul {
+          gap: 1rem;
+          font-size: 14px;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+
+        .contents {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 15px;
+        }
+
+        .item img {
+          height: 120px;
+        }
+
+        .item p {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="http://127.0.0.1:5506/index.html" class="logo">
+        <img src="img/jusongkimlogo (2).png" alt="Logo" />
+      </a>
+      <nav>
+        <ul class="firstul">
+          <li><a href="http://127.0.0.1:5506/2page.html">번역가소개</a></li>
+          <li><a href="http://127.0.0.1:5506/3page.html">도서</a></li>
+          <li><a href="http://127.0.0.1:5506/4page.html">동영상 및 잡지</a></li>
+          <li><a href="http://127.0.0.1:5506/5page.html">Contact</a></li>
+        </ul>
+        <ul class="secondul">
+          <li><a href="#">한국어</a></li>
+          <li><span>|</span></li>
+          <li><a href="#">English</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="visual">
+        <h2>동영상 및 잡지</h2>
+      </section>
+
+      <!-- content grid -->
+      <section class="contents">
+        <div class="item">
+          <img src="img/v1cgntv.png" alt="CGNTV" />
+          <p>CGNTV</p>
+        </div>
+        <div class="item">
+          <img src="img/v2c3tv.png" alt="C3TV" />
+          <p>C3TV</p>
+        </div>
+        <div class="item">
+          <img src="img/v13bradtv.png" alt="C3TV" />
+          <p>Brad TV</p>
+        </div>
+        <div class="item">
+          <img src="img/v3 willow.png" alt="윌로크릭 협회" />
+          <p>윌로크릭 협회</p>
+        </div>
+
+        <div class="item">
+          <img src="img/v5johnpiper.png" alt="존 파이퍼" />
+          <p>존 파이퍼 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v6maxlucado.png" alt="맥스 루케이도" />
+          <p>맥스 루케이도 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v7craig.png" alt="크렉 그로셜 목사" />
+          <p>크렉 그로셜 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v8steven furtick.png" alt="스티븐 퍼틱 목사" />
+          <p>스티븐 퍼틱 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v9waynecordeiro.png" alt="웨인 코데이로 목사" />
+          <p>웨인 코데이로 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v10joseph prince.png" alt="조셉 프린스 목사" />
+          <p>조셉 프린스 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v11francis chan.png" alt="" />
+          <p>프란시스 챈 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v12jipacker.png" alt="" />
+          <p>J. I. 패커 목사</p>
+        </div>
+        <div class="item">
+          <img src="img/v1목회와신학.png" alt="" />
+          <p>목회와 신학</p>
+        </div>
+        <div class="item">
+          <img src="img/m2빛과소금.png" alt="" />
+          <p>빛과 소금</p>
+        </div>
+        <div class="item">
+          <img src="img/m3생명의삶.png" alt="" />
+          <p>생명의 삶</p>
+        </div>
+        <div class="item">
+          <img src="img/m4가이드포스트.png" alt="" />
+          <p>가이드 포스트</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img
+        src="img/jusongkimlogo (2).png"
+        alt="Footer Logo"
+        class="footer-logo"
+      />
+      <p>이메일: kjsngtf@gmail.com</p>
+      <p>Copyright &copy; 김주성 All rights reserved</p>
+    </footer>
+  </body>
+</html>

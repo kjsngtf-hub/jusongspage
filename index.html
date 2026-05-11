@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1페이지 번역가 김주성 포트폴리오 1페이지</title>
+    <!-- jQuery 연결 (CDN 사용) -->
+    <script src="https://jquery.com"></script>
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <style>
+      /* --- CSS Reset --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        overflow-x: hidden;
+        width: 100%;
+        font-family: "Pretendard", sans-serif;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: lightgoldenrodyellow;
+        color: #0a0a0a;
+        width: 100%;
+        height: 120px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        font-weight: bolder;
+        position: relative;
+        z-index: 100;
+      }
+      header img {
+        width: 120px;
+      }
+      header nav {
+        display: flex;
+        align-items: center;
+        gap: 5rem;
+      }
+      header nav ul {
+        display: flex;
+        gap: 3rem;
+      }
+      header nav .secondul {
+        gap: 1rem;
+        font-size: 14px;
+      }
+      header li:hover {
+        color: tomato;
+      }
+
+      /* --- Visual (Rolling Text) --- */
+      .scroll {
+        width: 100%;
+        overflow: hidden;
+        transform: rotate(-2deg);
+        margin: 80px 0;
+        background-color: #eee;
+        padding: 10px 0;
+      }
+      .text {
+        display: flex;
+        width: fit-content;
+        animation: move 20s infinite linear;
+      }
+      .text p {
+        width: 300px;
+        font-size: 2.5rem;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      @keyframes move {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-1500px);
+        }
+      }
+
+      /* --- Container (Tab Section) --- */
+      #container {
+        width: 1200px;
+        height: 450px;
+        margin: 100px auto;
+        display: flex;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .left {
+        width: 30%;
+        background-color: #333;
+        color: #fff;
+        padding: 3rem 2rem;
+      }
+      .left h2 {
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+      }
+      .left ul li {
+        border-bottom: 1px solid #444;
+      }
+      .left ul li a {
+        display: block;
+        padding: 1.2rem;
+        transition: 0.3s;
+      }
+      .left ul li.on a {
+        background-color: #000;
+        color: orange;
+        padding-left: 2rem;
+      }
+
+      .right {
+        width: 70%;
+        position: relative;
+        overflow: hidden;
+        background-color: #f9f9f9;
+      }
+      .right section {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        padding: 4rem;
+        display: none;
+      }
+      .right section.on {
+        display: block;
+      }
+
+      /* Tab Colors */
+      #tab01 {
+        background-color: #e8f5e9;
+      }
+      #tab02 {
+        background-color: #e3f2fd;
+      }
+      #tab03 {
+        background-color: #fce4ec;
+      }
+      #tab04 {
+        background-color: #fffde7;
+      }
+
+      .right section h3 {
+        font-size: 4rem;
+        color: rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+        transition: 0.5s;
+        transform: translateY(20px);
+      }
+      .right section.on h3 {
+        transform: translateY(0);
+        color: rgba(0, 0, 0, 0.2);
+      }
+
+      .right section p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #444;
+        transition: 0.5s 0.2s;
+        opacity: 0;
+      }
+      .right section.on p {
+        opacity: 1;
+      }
+
+      .right section h4 {
+        position: absolute;
+        right: 20px;
+        bottom: 10px;
+        font-size: 8rem;
+        color: rgba(0, 0, 0, 0.05);
+      }
+      .right section img {
+        position: absolute;
+        right: 50px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 250px;
+        opacity: 0;
+        transition: 0.8s;
+      }
+      .right section.on img {
+        opacity: 1;
+        right: 80px;
+      }
+
+      /* --- Con01 (Profile) --- */
+      .con01 {
+        width: 1200px;
+        margin: 100px auto;
+        display: flex;
+        gap: 50px;
+        align-items: center;
+      }
+      .con01 .left {
+        background: none;
+        color: #333;
+        padding: 0;
+      }
+      .con01 .left img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .con01 .right {
+        background: none;
+        display: block;
+        position: static;
+      }
+      .con01 .right li {
+        padding: 10px 0;
+        border-bottom: 1px dashed #ccc;
+      }
+
+      /* --- Con02 (Cards) --- */
+      .con02 {
+        width: 1200px;
+        margin: 100px auto;
+        text-align: center;
+      }
+      .con02 h2 {
+        margin-bottom: 50px;
+        font-size: 2rem;
+      }
+      .books {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      .wrap01,
+      .wrap02 {
+        width: 250px;
+        height: 350px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+      .card01,
+      .card02 {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+      }
+      .card01.on,
+      .card02.on {
+        transform: rotateY(180deg);
+      }
+
+      .front {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        border-radius: 15px;
+        color: white;
+        padding: 20px;
+      }
+      .back01 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 0.8rem;
+        border-radius: 15px;
+        color: white;
+        padding: 20px;
+        text-align: left;
+      }
+      .back02 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 0.8rem;
+        border-radius: 15px;
+        color: white;
+        padding: 20px;
+        text-align: left;
+      }
+
+      .front {
+        background-color: rgb(136, 71, 71);
+      }
+      .front img {
+        width: 100%;
+      }
+      .con02 .back01 {
+        background-color: tomato;
+        transform: rotateY(180deg);
+        font-size: 0.84rem;
+        line-height: 30px;
+      }
+      .con02 .back02 {
+        background-color: royalblue;
+        transform: rotateY(180deg);
+        font-size: 0.84rem;
+        line-height: 30px;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background-color: #222;
+        color: #fff;
+        padding: 50px 0;
+        text-align: center;
+      }
+      footer img {
+        width: 100px;
+        filter: brightness(0) invert(1);
+        margin-bottom: 20px;
+      }
+      footer p {
+        font-size: 14px;
+        color: #999;
+        margin-top: 5px;
+      }
+
+      /* =============================================
+         RESPONSIVE — added only, nothing else changed
+         ============================================= */
+
+      /* Tablet (≤1200px): shrink fixed-width containers */
+      @media (max-width: 1200px) {
+        #container {
+          width: 95%;
+          height: auto;
+        }
+        /* sections need a height when container is not fixed */
+        .right section {
+          position: relative;
+          height: 450px;
+        }
+        .con01 {
+          width: 95%;
+        }
+        .con02 {
+          width: 95%;
+        }
+      }
+
+      /* Mobile (≤768px): stack everything vertically */
+      @media (max-width: 768px) {
+        /* Header */
+        header {
+          height: auto;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          padding: 15px 20px;
+          gap: 12px;
+        }
+        header nav {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.8rem;
+          width: 100%;
+        }
+        header nav ul {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        /* Scroll banner */
+        .scroll {
+          margin: 40px 0;
+        }
+        .text p {
+          font-size: 1.8rem;
+          width: 200px;
+        }
+
+        /* Tab section */
+        #container {
+          flex-direction: column;
+          height: auto;
+          margin: 40px auto;
+        }
+        .left {
+          width: 100%;
+          padding: 1.5rem;
+        }
+        /* Make tab buttons horizontal on mobile */
+        .left ul {
+          display: flex;
+          flex-wrap: wrap;
+        }
+        .left ul li {
+          border-bottom: none;
+          border-right: 1px solid #555;
+        }
+        .left ul li:last-child {
+          border-right: none;
+        }
+        .left ul li a {
+          padding: 0.7rem 1rem;
+        }
+
+        .right {
+          width: 100%;
+        }
+        .right section {
+          position: relative;
+          height: auto;
+          min-height: 260px;
+          padding: 2rem;
+        }
+        /* Hide decorative image on mobile (overlaps text) */
+        .right section img {
+          display: none;
+        }
+        .right section h3 {
+          font-size: 2.5rem;
+        }
+        .right section h4 {
+          font-size: 4rem;
+        }
+
+        /* Profile */
+        .con01 {
+          flex-direction: column;
+          margin: 40px auto;
+          gap: 30px;
+        }
+        .con01 .left {
+          width: 60%;
+          max-width: 240px;
+          align-self: center;
+        }
+        .con01 .right {
+          width: 100%;
+        }
+
+        /* Books */
+        .con02 {
+          margin: 40px auto;
+        }
+        .books {
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Small mobile (≤480px) */
+      @media (max-width: 480px) {
+        .text p {
+          font-size: 1.4rem;
+          width: 150px;
+        }
+        .wrap01,
+        .wrap02 {
+          width: 200px;
+          height: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="http://127.0.0.1:5506/index.html">
+        <img src="img/jusongkimlogo (2).png" alt="Logo"
+      /></a>
+      <nav>
+        <ul class="firstul">
+          <li><a href="http://127.0.0.1:5506/2page.html">번역가소개</a></li>
+          <li><a href="http://127.0.0.1:5506/3page.html">도서</a></li>
+          <li><a href="http://127.0.0.1:5506/4page.html">동영상 및 잡지</a></li>
+          <li><a href="http://127.0.0.1:5506/5page.html">Contact</a></li>
+        </ul>
+        <ul class="secondul">
+          <li><a href="#">한국어</a></li>
+          <li><a href="#">English</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="scroll">
+      <div class="text">
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+        <p>Tolle Lege</p>
+      </div>
+    </div>
+
+    <div id="container">
+      <div class="left">
+        <h2>나에게 번역이란...</h2>
+        <ul>
+          <li class="on"><a href="#tab01">정확성</a></li>
+          <li><a href="#tab02">시의성</a></li>
+          <li><a href="#tab03">가독성</a></li>
+          <li><a href="#tab04">제2의 창작</a></li>
+        </ul>
+      </div>
+      <div class="right">
+        <section id="tab01" class="on">
+          <div class="txt">
+            <h3>정확성</h3>
+            <p>
+              원문의 정확한 의미를 파악하여<br />그대로 전달함으로써 오역이 없게
+              합니다
+            </p>
+            <h4>Correct</h4>
+          </div>
+          <img src="img/green.png" alt="green" />
+        </section>
+        <section id="tab02">
+          <div class="txt">
+            <h3>시의성</h3>
+            <p>
+              현 시대의 <br />상황, 문화, 용어에 맞춘<br />
+              번역으로 독자의 이해를 돕습니다
+            </p>
+            <h4>Relevant</h4>
+          </div>
+          <img src="img/blue.png" alt="blue" />
+        </section>
+        <section id="tab03">
+          <div class="txt">
+            <h3>가독성</h3>
+            <p>
+              쉽게 읽히고<br />
+              쉽게 이해되는<br />
+              한국어로 번역합니다
+            </p>
+            <h4>Readable</h4>
+          </div>
+          <img src="img/pink.png" alt="pink" />
+        </section>
+        <section id="tab04">
+          <div class="txt">
+            <h3>제2의 창작</h3>
+            <p>시의성을 넘어 제2의 창작으로 <br />한국 문화에 맞춥니다</p>
+            <h4>Creative</h4>
+          </div>
+          <img src="img/yellow.png" alt="yellow" />
+        </section>
+      </div>
+    </div>
+
+    <section class="con01">
+      <div class="left">
+        <img src="img/jusongkimhappygarden.png" alt="Profile" />
+      </div>
+      <ul class="right">
+        <li>
+          <p>
+            1968 경북 출생 후 가정이 서울로 이사 가서 이후로 쭉 서울에서 학업
+          </p>
+        </li>
+        <li><p>1991 대학교 가정관리학과 졸업</p></li>
+        <li>
+          <p>
+            1993 한사랑 세계 선교 신학원 졸업 후 한사랑선교회 캠퍼스 사역 간사
+            및 한사랑교회 전도사
+          </p>
+        </li>
+        <li><p>1995 기독교 번역 작가 활동 시작</p></li>
+        <li><p>1998 윌로크릭 코리아 오피스 매니저</p></li>
+        <li>
+          <p>
+            2026 기독교 전문 번역작가로 활동 중이며 미국 캘리포니아 주 소재
+            임페리얼 신대원 재학 중
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="con02">
+      <h2>2026 번역 신간</h2>
+      <!-- books -->
+      <div class="books">
+        <div class="wrap01">
+          <div class="card01">
+            <div class="front">
+              <img src="img/책 이미지/26-1.png" />
+            </div>
+            <div class="back01">
+              1장 하나님은 여전히 말씀하신다<br />2장 노아: 헌신의 좋은 예<br />
+              3장 구체적으로 지시하시는 하나님<br />4장 대홍수<br />5장 우리
+              시대의 방주에 관한<br />
+              하나님의 지시<br />6장 아브라함의 순종
+            </div>
+          </div>
+        </div>
+        <div class="wrap02">
+          <div class="card02">
+            <div class="front">마지막 방주</div>
+            <div class="back02">
+              7장 사라의 믿음<br />
+              8장 하나님의 시간표<br />9장 우리의 유월절 약속<br />
+              10장 방주 짓기<br />11장 늘 초점을 맞추라<br />12장 굿뉴스: 다른
+              강도 흐른다!<br />13장 우리는 선택받았다
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- books -->
+    </section>
+
+    <footer>
+      <img src="img/jusongkimlogo (2).png" alt="Footer Logo" />
+      <p>이메일: kjsngtf@gmail.com</p>
+      <p>Copyright © 김주성 All rights reserved</p>
+    </footer>
+
+    <script>
+      $(function () {
+        // 탭 기능 수정: .right 안의 section만 제어하도록 변경
+        $(".left ul li").on("click", function (e) {
+          e.preventDefault();
+          let i = $(this).index();
+
+          $(".left ul li").removeClass("on");
+          $(this).addClass("on");
+
+          $(".right section").stop().fadeOut(300).removeClass("on");
+          $(".right section").eq(i).stop().fadeIn(300).addClass("on");
+        });
+
+        // 카드 뒤집기 기능
+        $(".wrap01").on("click", function () {
+          $(".card01").toggleClass("on");
+        });
+        $(".wrap02").on("click", function () {
+          $(".card02").toggleClass("on");
+        });
+      });
+    </script>
+  </body>
+</html>

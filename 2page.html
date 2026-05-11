@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2페이지 번역가 김주성 포트폴리오</title>
+    <!-- jQuery 연결 (CDN 사용) -->
+    <script src="https://jquery.com"></script>
+    <style>
+      /* --- CSS Reset --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        overflow-x: hidden;
+        width: 100%;
+        font-family: "Pretendard", sans-serif;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: lightgoldenrodyellow;
+        color: #0a0a0a;
+        width: 100%;
+        height: 120px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        font-weight: bolder;
+        position: relative;
+        z-index: 100;
+      }
+      header img {
+        width: 120px;
+      }
+      header nav {
+        display: flex;
+        align-items: center;
+        gap: 5rem;
+      }
+      header nav ul {
+        display: flex;
+        gap: 3rem;
+      }
+      header nav .secondul {
+        gap: 1rem;
+        font-size: 14px;
+      }
+      header li:hover {
+        color: tomato;
+      }
+
+      /* --- Visual Style --- */
+      #visual {
+        text-align: center;
+        padding: 0 20px;
+      }
+      h2 {
+        font-family: "Gungsuh", "궁서", serif;
+        font-size: 3rem;
+        letter-spacing: 1rem;
+        margin: 5rem 0px 5rem;
+      }
+      #visual img {
+        width: 500px;
+        max-width: 100%; /* Ensures image doesn't overflow on small screens */
+        height: auto;
+        border-radius: 50px;
+      }
+      #visual h3 {
+        margin: 1rem 0px 0.1rem;
+      }
+      #visual h4 {
+        margin: 0 0 50px;
+      }
+
+      /* --- Section Style --- */
+      section {
+        width: 800px;
+        max-width: 90%; /* Responsive width */
+        font-size: 1.1rem;
+        margin: 50px auto;
+      }
+      section p {
+        margin: 20px 0;
+        text-align: left;
+        line-height: 1.6;
+      }
+
+      /* --- Footer Style --- */
+      footer {
+        background-color: #222;
+        color: #fff;
+        padding: 50px 20px;
+        text-align: center;
+      }
+      footer img {
+        width: 100px;
+        filter: brightness(0) invert(1);
+        margin-bottom: 20px;
+      }
+      footer p {
+        font-size: 14px;
+        color: #999;
+        margin-top: 5px;
+      }
+
+      /* --- Responsive Media Queries --- */
+      @media (max-width: 1024px) {
+        header nav {
+          gap: 2rem;
+        }
+        header nav ul {
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          height: auto;
+          flex-direction: column;
+          padding: 30px 20px;
+          gap: 20px;
+        }
+        header nav {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+        header nav ul {
+          flex-direction: row; /* Keep language/nav items row on tablets */
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+        h2 {
+          font-size: 2rem;
+          letter-spacing: 0.5rem;
+          margin: 3rem 0;
+        }
+        #visual img {
+          width: 100%;
+          max-width: 400px;
+        }
+        section {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header nav ul.firstul {
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+        header nav ul.secondul {
+          flex-direction: row;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="http://127.0.0.1:5506/index.html">
+        <img src="img/jusongkimlogo (2).png" alt="Logo" />
+      </a>
+      <nav>
+        <ul class="firstul">
+          <li><a href="http://127.0.0.1:5506/2page.html">번역가소개</a></li>
+          <li><a href="http://127.0.0.1:5506/3page.html">도서</a></li>
+          <li><a href="http://127.0.0.1:5506/4page.html">동영상 및 잡지</a></li>
+          <li><a href="http://127.0.0.1:5506/5page.html">Contact</a></li>
+        </ul>
+        <ul class="secondul">
+          <li><a href="#">한국어</a></li>
+          <li><a href="#">English</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- visual body -->
+    <div id="visual">
+      <h2>번역가 소개</h2>
+      <div class="pic">
+        <img src="img/jusongkim3.png" alt="Profile Image" />
+        <h3>김주성</h3>
+        <h4>기독교 번역 작가</h4>
+      </div>
+    </div>
+
+    <!-- container body -->
+    <section>
+      <p>
+        1968년 4월 10일에 경상북도 상주의 산골 마을에 있는 할아버지 댁에서
+        태어났다. 할아버지 가족은 일제 시대에 일본에 살다 한국으로 돌아와 상주
+        산골 마을에 정착하셨다. 외가도 문경이라 가까웠고 외할머니 슬하에서
+        사랑받으며 자라기도 했다. 어린 시절 자연의 품에 안겨 소박한 목가적
+        환경에서 자라며 품성을 함양했다.
+      </p>
+      <p>
+        이후 부모님이 서울로 상경하여 일하심에 따라 초등학교 이후 쭉 서울
+        동대문구 인근 지역에서 고등학교까지 자라며 친구들과 선생님 지도 하에
+        학업을 성실히 수행했고, 대학교에서는 인문대 소속 가정관리학과에서 인문
+        사회 과학 전반에 대한 지식을 쌓았다.
+      </p>
+      <p>
+        졸업 후 신학을 공부하며 캠퍼스 후배들을 지도하는 간사와 전도사로
+        봉사하고 신학적 소양도 쌓았고 30세부터 기독교 번역을 시작하여 수많은
+        신앙 서적을 은혜 가운데 번역하며 문서 사역에 이바지하고 있다.
+      </p>
+      <p>
+        어린 시절부터 책 읽기를 좋아했던 터라 번역을 즐겁게 은혜 가운데 하고
+        있고 귀한 문서를 통해 하나님의 메시지가 세상에 전달되도록 계속
+        기여하고자 한다. 또 어릴 때부터 영어도 세상과 소통하는 수단으로서의
+        의미를 좋아했던 터라 영문을 한글로 번역하는 일을 기쁨으로 감당하고 있다.
+      </p>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <img src="img/jusongkimlogo (2).png" alt="Footer Logo" />
+      <p>이메일: kjsngtf@gmail.com</p>
+      <p>Copyright © 김주성 All rights reserved</p>
+    </footer>
+  </body>
+</html>
